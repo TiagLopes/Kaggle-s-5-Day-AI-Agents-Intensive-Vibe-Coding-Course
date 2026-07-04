@@ -1,0 +1,425 @@
+# data/seed_data.py
+"""Seed data for MuseFlow catalog."""
+
+import uuid
+from datetime import datetime
+from data.database import add_song
+
+# Define seed songs
+SEED_SONGS = [
+    # --- Brazilian Songs (15) ---
+    {
+        "title": "Garota de Ipanema",
+        "artist": "Tom Jobim",
+        "genre": "Bossa Nova",
+        "key": "G",
+        "tempo_bpm": 120,
+        "vibe": ["romantismo", "relaxar"],
+        "instruments": ["guitarra", "teclado", "baixo"],
+        "lyrics_snippet": "Olha que coisa mais linda / Mais cheia de graça",
+        "chord_progression": "G Gm7 C7 F",
+        "year": 1962,
+        "origin": "BR"
+    },
+    {
+        "title": "Construção",
+        "artist": "Chico Buarque",
+        "genre": "MPB",
+        "key": "Am",
+        "tempo_bpm": 100,
+        "vibe": ["melancolia", "introspecção"],
+        "instruments": ["guitarra", "baixo"],
+        "lyrics_snippet": "Amou daquela vez como se fosse a última / Beijou sua mulher como se fosse a última",
+        "chord_progression": "Am Em F G",
+        "year": 1971,
+        "origin": "BR"
+    },
+    {
+        "title": "Trem das Cores",
+        "artist": "Caetano Veloso",
+        "genre": "MPB",
+        "key": "D",
+        "tempo_bpm": 95,
+        "vibe": ["nostalgia", "paz"],
+        "instruments": ["guitarra", "baixo"],
+        "lyrics_snippet": "A franja da encosta / Cor de laranja",
+        "chord_progression": "D A Bm G",
+        "year": 1982,
+        "origin": "BR"
+    },
+    {
+        "title": "Aquarela",
+        "artist": "Toquinho",
+        "genre": "MPB",
+        "key": "C",
+        "tempo_bpm": 110,
+        "vibe": ["alegria", "esperança"],
+        "instruments": ["guitarra", "teclado", "baixo"],
+        "lyrics_snippet": "Numa folha qualquer / Eu desenho um sol amarelo",
+        "chord_progression": "C G Am Em F",
+        "year": 1983,
+        "origin": "BR"
+    },
+    {
+        "title": "País Tropical",
+        "artist": "Jorge Ben Jor",
+        "genre": "Samba",
+        "key": "E",
+        "tempo_bpm": 130,
+        "vibe": ["alegria", "energia", "festa"],
+        "instruments": ["guitarra", "baixo"],
+        "lyrics_snippet": "Moro num país tropical / Abençoado por Deus",
+        "chord_progression": "E A B E",
+        "year": 1969,
+        "origin": "BR"
+    },
+    {
+        "title": "Evidências",
+        "artist": "Chitãozinho e Xororó",
+        "genre": "Sertanejo",
+        "key": "G",
+        "tempo_bpm": 80,
+        "vibe": ["melancolia", "romantismo"],
+        "instruments": ["guitarra", "teclado", "baixo"],
+        "lyrics_snippet": "E nessa loucura de dizer que não te quero / Vou negando as aparências",
+        "chord_progression": "G Em C D",
+        "year": 1989,
+        "origin": "BR"
+    },
+    {
+        "title": "Anunciação",
+        "artist": "Alceu Valença",
+        "genre": "MPB",
+        "key": "Em",
+        "tempo_bpm": 125,
+        "vibe": ["energia", "alegria"],
+        "instruments": ["guitarra", "baixo"],
+        "lyrics_snippet": "Na bruma leve das paixões que vêm de dentro / Tu vens chegando pra brincar no meu quintal",
+        "chord_progression": "Em G D A",
+        "year": 1983,
+        "origin": "BR"
+    },
+    {
+        "title": "Alô Alô Marciano",
+        "artist": "Elis Regina",
+        "genre": "MPB",
+        "key": "Dm",
+        "tempo_bpm": 105,
+        "vibe": ["introspecção", "nostalgia"],
+        "instruments": ["teclado", "baixo"],
+        "lyrics_snippet": "Alô, alô, marciano / A coisa tá feia por aqui",
+        "chord_progression": "Dm Gm C F",
+        "year": 1980,
+        "origin": "BR"
+    },
+    {
+        "title": "Mas Que Nada",
+        "artist": "Jorge Ben Jor",
+        "genre": "Samba",
+        "key": "Am",
+        "tempo_bpm": 140,
+        "vibe": ["festa", "energia"],
+        "instruments": ["guitarra", "teclado", "baixo"],
+        "lyrics_snippet": "Mas que nada / Saia do meu caminho que eu quero passar",
+        "chord_progression": "Am Dm E7 Am",
+        "year": 1963,
+        "origin": "BR"
+    },
+    {
+        "title": "Wave",
+        "artist": "Tom Jobim",
+        "genre": "Bossa Nova",
+        "key": "D",
+        "tempo_bpm": 100,
+        "vibe": ["romantismo", "relaxar", "paz"],
+        "instruments": ["guitarra", "teclado", "baixo"],
+        "lyrics_snippet": "Vou te contar / Os meus olhos já não podem ver",
+        "chord_progression": "Dmaj7 Bbdim Am7 D7",
+        "year": 1967,
+        "origin": "BR"
+    },
+    {
+        "title": "Sampa",
+        "artist": "Caetano Veloso",
+        "genre": "MPB",
+        "key": "E",
+        "tempo_bpm": 90,
+        "vibe": ["nostalgia", "introspecção"],
+        "instruments": ["guitarra", "baixo"],
+        "lyrics_snippet": "Alguma coisa acontece no meu coração / Que só quando cruza a Ipiranga e a avenida São João",
+        "chord_progression": "E C#m A B",
+        "year": 1978,
+        "origin": "BR"
+    },
+    {
+        "title": "Admirável Chip Novo",
+        "artist": "Pitty",
+        "genre": "Rock Nacional",
+        "key": "Em",
+        "tempo_bpm": 145,
+        "vibe": ["raiva", "energia", "motivação"],
+        "instruments": ["guitarra", "baixo"],
+        "lyrics_snippet": "Pane no sistema, alguém me desconfigurou / Aonde estão meus olhos de robô?",
+        "chord_progression": "Em C G D",
+        "year": 2003,
+        "origin": "BR"
+    },
+    {
+        "title": "Eu Sei Que Vou Te Amar",
+        "artist": "Vinícius de Moraes",
+        "genre": "Bossa Nova",
+        "key": "F",
+        "tempo_bpm": 70,
+        "vibe": ["romantismo", "melancolia"],
+        "instruments": ["guitarra", "teclado", "baixo"],
+        "lyrics_snippet": "Eu sei que vou te amar / Por toda a minha vida eu vou te amar",
+        "chord_progression": "Fmaj7 Dm7 Gm7 C7",
+        "year": 1959,
+        "origin": "BR"
+    },
+    {
+        "title": "Faroeste Caboclo",
+        "artist": "Legião Urbana",
+        "genre": "Rock Nacional",
+        "key": "Am",
+        "tempo_bpm": 95,
+        "vibe": ["introspecção", "melancolia"],
+        "instruments": ["guitarra", "baixo"],
+        "lyrics_snippet": "Não tinha medo o tal João de Santo Cristo / Era o que todos diziam quando ele se entregou",
+        "chord_progression": "Am G F E",
+        "year": 1987,
+        "origin": "BR"
+    },
+    {
+        "title": "Refazenda",
+        "artist": "Gilberto Gil",
+        "genre": "MPB",
+        "key": "A",
+        "tempo_bpm": 115,
+        "vibe": ["paz", "alegria"],
+        "instruments": ["guitarra", "baixo"],
+        "lyrics_snippet": "Abacateiro / Acata minha determinação",
+        "chord_progression": "A D E A",
+        "year": 1975,
+        "origin": "BR"
+    },
+
+    # --- International Songs (15) ---
+    {
+        "title": "Imagine",
+        "artist": "John Lennon",
+        "genre": "Pop",
+        "key": "C",
+        "tempo_bpm": 76,
+        "vibe": ["paz", "esperança"],
+        "instruments": ["teclado", "baixo"],
+        "lyrics_snippet": "Imagine there's no heaven / It's easy if you try",
+        "chord_progression": "C F Am Dm G",
+        "year": 1971,
+        "origin": "INTL"
+    },
+    {
+        "title": "Bohemian Rhapsody",
+        "artist": "Queen",
+        "genre": "Rock",
+        "key": "Bb",
+        "tempo_bpm": 72,
+        "vibe": ["energia", "introspecção"],
+        "instruments": ["guitarra", "teclado", "baixo"],
+        "lyrics_snippet": "Is this the real life? / Is this just fantasy?",
+        "chord_progression": "Bb Gm Cm F",
+        "year": 1975,
+        "origin": "INTL"
+    },
+    {
+        "title": "Hotel California",
+        "artist": "Eagles",
+        "genre": "Rock",
+        "key": "Bm",
+        "tempo_bpm": 75,
+        "vibe": ["melancolia", "nostalgia"],
+        "instruments": ["guitarra", "baixo"],
+        "lyrics_snippet": "On a dark desert highway / Cool wind in my hair",
+        "chord_progression": "Bm F# A E G D Em F#",
+        "year": 1976,
+        "origin": "INTL"
+    },
+    {
+        "title": "Fly Me to the Moon",
+        "artist": "Frank Sinatra",
+        "genre": "Jazz",
+        "key": "Am",
+        "tempo_bpm": 120,
+        "vibe": ["romantismo", "relaxar"],
+        "instruments": ["teclado", "baixo"],
+        "lyrics_snippet": "Fly me to the moon / Let me play among the stars",
+        "chord_progression": "Am Dm G C F Bdim E",
+        "year": 1964,
+        "origin": "INTL"
+    },
+    {
+        "title": "What a Wonderful World",
+        "artist": "Louis Armstrong",
+        "genre": "Jazz",
+        "key": "F",
+        "tempo_bpm": 68,
+        "vibe": ["paz", "alegria", "esperança"],
+        "instruments": ["teclado", "baixo"],
+        "lyrics_snippet": "I see trees of green / Red roses too",
+        "chord_progression": "F Am Bb Am",
+        "year": 1967,
+        "origin": "INTL"
+    },
+    {
+        "title": "Billie Jean",
+        "artist": "Michael Jackson",
+        "genre": "Pop",
+        "key": "F#m",
+        "tempo_bpm": 117,
+        "vibe": ["energia", "festa"],
+        "instruments": ["teclado", "baixo"],
+        "lyrics_snippet": "She was more like a beauty queen / From a movie scene",
+        "chord_progression": "F#m Bm F#m",
+        "year": 1982,
+        "origin": "INTL"
+    },
+    {
+        "title": "Yesterday",
+        "artist": "The Beatles",
+        "genre": "Pop",
+        "key": "F",
+        "tempo_bpm": 96,
+        "vibe": ["nostalgia", "melancolia"],
+        "instruments": ["guitarra", "baixo"],
+        "lyrics_snippet": "Yesterday / All my troubles seemed so far away",
+        "chord_progression": "F Em7 A7 Dm Bb C",
+        "year": 1965,
+        "origin": "INTL"
+    },
+    {
+        "title": "No Woman No Cry",
+        "artist": "Bob Marley",
+        "genre": "Reggae",
+        "key": "C",
+        "tempo_bpm": 80,
+        "vibe": ["nostalgia", "esperança", "paz"],
+        "instruments": ["guitarra", "teclado", "baixo"],
+        "lyrics_snippet": "No, woman, no cry / No, woman, no cry",
+        "chord_progression": "C G Am F",
+        "year": 1974,
+        "origin": "INTL"
+    },
+    {
+        "title": "Summertime",
+        "artist": "George Gershwin",
+        "genre": "Jazz",
+        "key": "Am",
+        "tempo_bpm": 56,
+        "vibe": ["relaxar", "melancolia"],
+        "instruments": ["teclado", "baixo"],
+        "lyrics_snippet": "Summertime, and the livin' is easy / Fish are jumpin' and the cotton is high",
+        "chord_progression": "Am E7 Am Dm",
+        "year": 1935,
+        "origin": "INTL"
+    },
+    {
+        "title": "Sweet Child O' Mine",
+        "artist": "Guns N' Roses",
+        "genre": "Rock",
+        "key": "D",
+        "tempo_bpm": 125,
+        "vibe": ["energia", "alegria"],
+        "instruments": ["guitarra", "baixo"],
+        "lyrics_snippet": "She's got a smile that it seems to me / Reminds me of childhood memories",
+        "chord_progression": "D C G D",
+        "year": 1987,
+        "origin": "INTL"
+    },
+    {
+        "title": "Let It Be",
+        "artist": "The Beatles",
+        "genre": "Pop",
+        "key": "C",
+        "tempo_bpm": 68,
+        "vibe": ["paz", "esperança"],
+        "instruments": ["guitarra", "teclado", "baixo"],
+        "lyrics_snippet": "When I find myself in times of trouble / Mother Mary comes to me",
+        "chord_progression": "C G Am F",
+        "year": 1970,
+        "origin": "INTL"
+    },
+    {
+        "title": "Superstition",
+        "artist": "Stevie Wonder",
+        "genre": "R&B",
+        "key": "Ebm",
+        "tempo_bpm": 100,
+        "vibe": ["energia", "festa"],
+        "instruments": ["teclado", "baixo"],
+        "lyrics_snippet": "Very superstitious, writing's on the wall / Very superstitious, ladders 'bout to fall",
+        "chord_progression": "Ebm Bb7",
+        "year": 1972,
+        "origin": "INTL"
+    },
+    {
+        "title": "Stand By Me",
+        "artist": "Ben E. King",
+        "genre": "Soul",
+        "key": "A",
+        "tempo_bpm": 120,
+        "vibe": ["romantismo", "nostalgia"],
+        "instruments": ["guitarra", "teclado", "baixo"],
+        "lyrics_snippet": "When the night has come / And the land is dark",
+        "chord_progression": "A F#m D E",
+        "year": 1961,
+        "origin": "INTL"
+    },
+    {
+        "title": "Redemption Song",
+        "artist": "Bob Marley",
+        "genre": "Reggae",
+        "key": "G",
+        "tempo_bpm": 78,
+        "vibe": ["esperança", "introspecção", "paz"],
+        "instruments": ["guitarra", "baixo"],
+        "lyrics_snippet": "Old pirates, yes, they rob I / Sold I to the merchant ships",
+        "chord_progression": "G Em C G Am D",
+        "year": 1980,
+        "origin": "INTL"
+    },
+    {
+        "title": "Three Little Birds",
+        "artist": "Bob Marley",
+        "genre": "Reggae",
+        "key": "A",
+        "tempo_bpm": 76,
+        "vibe": ["alegria", "paz", "motivação"],
+        "instruments": ["guitarra", "teclado", "baixo"],
+        "lyrics_snippet": "Don't worry about a thing / 'Cause every little thing gonna be alright",
+        "chord_progression": "A D A E",
+        "year": 1977,
+        "origin": "INTL"
+    }
+]
+
+
+def seed_database():
+    """Seed the database with standard songs list."""
+    for song in SEED_SONGS:
+        song_dict = {
+            "id": f"song-{uuid.uuid4().hex[:8]}",
+            "title": song["title"],
+            "artist": song["artist"],
+            "genre": song["genre"],
+            "key": song["key"],
+            "tempo_bpm": song["tempo_bpm"],
+            "vibe": song["vibe"],
+            "instruments": song["instruments"],
+            "lyrics_snippet": song["lyrics_snippet"],
+            "chord_progression": song["chord_progression"],
+            "year": song["year"],
+            "origin": song["origin"],
+            "created_at": datetime.now().isoformat()
+        }
+        add_song(song_dict)
+    print(f"Successfully seeded {len(SEED_SONGS)} songs into the database.")

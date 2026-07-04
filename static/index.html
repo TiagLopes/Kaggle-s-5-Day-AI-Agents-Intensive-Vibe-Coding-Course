@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MuseFlow - Multi-Agent Music Assistant</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <span class="logo-icon">🎵</span>
+                <h2>MuseFlow</h2>
+            </div>
+            
+            <div class="user-profile">
+                <div class="avatar">🎹</div>
+                <div class="profile-info">
+                    <h3 id="current-user-name">Carregando...</h3>
+                    <span id="current-user-role" class="badge">Role</span>
+                </div>
+            </div>
+
+            <div class="sidebar-menu">
+                <h4>Ações Rápidas</h4>
+                <button class="menu-btn" onclick="sendQuickAction('compor')">
+                    <span class="btn-icon">✍️</span>
+                    <span>Compor Letra</span>
+                </button>
+                <button class="menu-btn" onclick="sendQuickAction('acordes')">
+                    <span class="btn-icon">🎸</span>
+                    <span>Pedir Acordes</span>
+                </button>
+                <button class="menu-btn" onclick="sendQuickAction('playlist')">
+                    <span class="btn-icon">🎧</span>
+                    <span>Criar Playlist</span>
+                </button>
+                <button class="menu-btn" onclick="sendQuickAction('descoberta')">
+                    <span class="btn-icon">🔎</span>
+                    <span>Descobrir Clássico</span>
+                </button>
+                
+                <h4 id="admin-header" style="display: none;">Segurança & Auditoria</h4>
+                <button id="admin-logs-btn" class="menu-btn admin-btn" style="display: none;" onclick="loadAuditLogs()">
+                    <span class="btn-icon">🛡️</span>
+                    <span>Logs de Auditoria</span>
+                </button>
+            </div>
+
+            <div class="system-status">
+                <div class="status-item">
+                    <span class="status-indicator online"></span>
+                    <span>Servidor API</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-indicator online"></span>
+                    <span>Model: Gemini 3.1</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-area">
+            <header class="chat-header">
+                <div class="header-info">
+                    <h1>Command Center</h1>
+                    <p>Assistente Inteligente de Composição & Curadoria Musical</p>
+                </div>
+                <div class="user-selector-container">
+                    <select id="user-selector" onchange="switchUser()">
+                        <option value="demo-composer-key">Lucas Compositor (Composer)</option>
+                        <option value="demo-listener-key">Maria Ouvinte (Listener)</option>
+                        <option value="demo-admin-key">Admin Studio (Admin)</option>
+                    </select>
+                </div>
+            </header>
+
+            <div class="messages-container" id="messages-container">
+                <!-- Welcome Message -->
+                <div class="message system-msg">
+                    <div class="message-content">
+                        <strong>MuseFlow Inicializado</strong> — Selecione uma ação rápida ao lado ou digite sua solicitação de música.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Typing Indicator -->
+            <div class="typing-indicator" id="typing-indicator" style="display: none;">
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <span class="typing-text">MuseFlow está processando...</span>
+            </div>
+
+            <!-- Input Bar -->
+            <footer class="chat-footer">
+                <form id="chat-form" onsubmit="sendMessage(event)">
+                    <input type="text" id="chat-input" placeholder="Escreva sobre composição, cifras ou músicas..." autocomplete="off" required>
+                    <button type="submit" class="send-btn">
+                        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                    </button>
+                </form>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Audit Logs Modal -->
+    <div class="modal-overlay" id="audit-modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>🛡️ Registros de Auditoria (Painel Administrativo)</h3>
+                <button class="close-btn" onclick="toggleModal('audit-modal', false)">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>Usuário</th>
+                                <th>Ação</th>
+                                <th>Detalhes da Operação</th>
+                            </tr>
+                        </thead>
+                        <tbody id="audit-log-rows">
+                            <!-- Dynamic Rows -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
